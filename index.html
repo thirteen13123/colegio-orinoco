@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>U.E. Colegio Orinoco · Más que un colegio, somos una familia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    if (localStorage.getItem("orinoco-theme") === "dark") {
+      document.documentElement.classList.add("dark");
+    }
+  </script>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-alt: #f4f7f5;
+      --surface: #ffffff;
+      --nav-bg: rgba(255, 255, 255, 0.95);
+      --green: #15803d;
+      --green-dark: #14532d;
+      --green-soft: #dcfce7;
+      --yellow: #eab308;
+      --yellow-dark: #ca8a04;
+      --text-primary: #111827;
+      --text-secondary: #4b5563;
+      --border: rgba(20, 83, 45, 0.14);
+      --shadow: 0 16px 36px rgba(20, 83, 45, 0.08);
+    }
+
+    html.dark {
+      --bg: #090d0b;
+      --bg-alt: #0f1612;
+      --surface: #141d18;
+      --nav-bg: rgba(17, 24, 20, 0.95);
+      --green: #16a34a;
+      --green-dark: #4ade80;
+      --green-soft: rgba(22, 163, 74, 0.16);
+      --yellow: #eab308;
+      --yellow-dark: #facc15;
+      --text-primary: #f9fafb;
+      --text-secondary: #9ca3af;
+      --border: rgba(255, 255, 255, 0.1);
+      --shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text-primary);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+      transition: background 0.25s, color 0.25s;
+    }
+    h1, h2, h3, .font-display {
+      font-family: "Fraunces", Georgia, serif;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* SELLO ANILLO VERDE Y AMARILLO */
+    .seal-ring {
+      border: 3px solid var(--green);
+      box-shadow: 0 0 0 3px var(--yellow);
+    }
+    .seal-line {
+      width: 64px;
+      height: 4px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--green) 0%, var(--green) 62%, var(--yellow) 62%, var(--yellow) 100%);
+      margin-bottom: 14px;
+    }
+
+    /* HEADER */
+    header { position: sticky; top: 0; z-index: 100; background: var(--nav-bg); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); }
+    .nav-container { max-width: 1200px; margin: 0 auto; padding: 14px 28px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; }
+    .brand-text strong { display: block; font-size: 16px; font-weight: 800; color: var(--green-dark); letter-spacing: 0.01em; }
+    .brand-text span { font-size: 11px; font-weight: 600; color: var(--text-secondary); letter-spacing: 0.05em; }
+
+    .nav-menu { display: flex; align-items: center; gap: 22px; }
+    .nav-menu a { font-size: 14px; font-weight: 600; color: var(--text-secondary); padding: 6px 0; border-bottom: 2px solid transparent; transition: 0.2s; }
+    .nav-menu a:hover, .nav-menu a.active { color: var(--green-dark); border-bottom-color: var(--green); }
+    .nav-menu a.nav-radio { background: var(--green-soft); color: var(--green-dark); padding: 6px 14px; border-radius: 999px; font-weight: 700; border-bottom: none; }
+
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .theme-btn, .menu-toggle { background: transparent; border: 1px solid var(--border); color: var(--text-primary); width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.2s; }
+    .theme-btn:hover, .menu-toggle:hover { border-color: var(--green); }
+    .theme-btn svg, .menu-toggle svg { width: 16px; height: 16px; fill: currentColor; }
+    .menu-toggle { display: none; }
+
+    .mobile-drawer { display: none; flex-direction: column; gap: 10px; padding: 16px 28px 20px; border-top: 1px solid var(--border); background: var(--nav-bg); }
+    .mobile-drawer.open { display: flex; }
+    .mobile-drawer a { font-size: 15px; font-weight: 600; color: var(--text-secondary); padding: 6px 0; }
+    .mobile-drawer a.active { color: var(--green-dark); }
+
+    /* HERO PRINCIPAL */
+    .hero {
+      position: relative;
+      min-height: 540px;
+      display: flex;
+      align-items: center;
+      background:
+        linear-gradient(95deg, rgba(10, 36, 19, 0.9) 0%, rgba(16, 56, 30, 0.68) 55%, rgba(10, 36, 19, 0.35) 100%),
+        url('fachada.jpg') center/cover no-repeat,
+        linear-gradient(135deg, #0d3b1e 0%, #14532d 70%, #1d6b3b 100%);
+      color: #ffffff;
+      padding: 80px 28px;
+    }
+    .hero-inner { max-width: 1200px; margin: 0 auto; width: 100%; }
+    .hero-content { max-width: 640px; }
+    .hero-kicker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fde047;
+      margin-bottom: 12px;
+    }
+    .hero h1 { font-size: 46px; font-weight: 800; line-height: 1.08; letter-spacing: -0.02em; margin-bottom: 12px; }
+    .hero-motto { font-size: 21px; font-style: italic; font-weight: 600; color: #fde047; margin-bottom: 26px; }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 14px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 26px; border-radius: 999px; font-size: 14px; font-weight: 700; cursor: pointer; transition: 0.2s; }
+    .btn-green { background: var(--green); color: #ffffff; border: 1.5px solid var(--green); }
+    .btn-green:hover { background: #14532d; }
+    .btn-outline-gold { background: rgba(0, 0, 0, 0.25); color: #fde047; border: 1.5px solid var(--yellow); }
+    .btn-outline-gold:hover { background: var(--yellow); color: #111827; }
+
+    /* BARRA COCOTEO FM */
+    .radio-strip { background: #14532d; color: #ffffff; border-top: 2px solid var(--yellow); border-bottom: 2px solid var(--yellow); padding: 14px 28px; }
+    .radio-strip-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .radio-strip-left { display: flex; align-items: center; gap: 14px; }
+    .play-circle { width: 42px; height: 42px; border-radius: 50%; background: var(--yellow); color: #111827; border: none; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; transition: 0.2s; }
+    .play-circle:hover { transform: scale(1.06); background: #facc15; }
+    .play-circle svg { width: 18px; height: 18px; fill: currentColor; }
+    .radio-strip-info { font-size: 14px; }
+    .radio-strip-info strong { color: #fde047; font-weight: 800; }
+    .status-tag { display: inline-block; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; padding: 2px 8px; border-radius: 999px; background: rgba(255,255,255,0.14); color: #e5e7eb; margin-left: 8px; }
+    .status-tag.live { background: #16a34a; color: #ffffff; }
+    .radio-strip-right { display: flex; align-items: center; gap: 18px; }
+    .vol-control { display: flex; align-items: center; gap: 8px; }
+    .vol-control svg { width: 16px; height: 16px; fill: #fde047; }
+    input[type="range"] { -webkit-appearance: none; width: 110px; height: 4px; background: rgba(255,255,255,0.28); border-radius: 999px; outline: none; }
+    input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 13px; height: 13px; border-radius: 50%; background: #fde047; cursor: pointer; }
+    .radio-full-link { font-size: 12.5px; font-weight: 700; color: #fde047; border-bottom: 1px solid rgba(253, 224, 71, 0.5); }
+
+    /* SECCIONES */
+    section { padding: 84px 28px; }
+    section.alt { background: var(--bg-alt); }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .editorial-title { font-size: 36px; font-weight: 700; color: var(--text-primary); letter-spacing: -0.02em; margin-bottom: 18px; }
+
+    /* EXPERIENCIA ORINOCO */
+    .exp-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items: center; }
+    .exp-copy p { font-size: 15.5px; color: var(--text-secondary); margin-bottom: 18px; }
+    .mvv-inline { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 14px; }
+    .mvv-line { font-size: 14.5px; color: var(--text-secondary); }
+    .mvv-line strong { color: var(--green-dark); text-transform: uppercase; letter-spacing: 0.04em; font-size: 12.5px; }
+
+    .exp-photo-wrap {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      min-height: 410px;
+      background: linear-gradient(145deg, #14532d 0%, #1e6b3d 100%);
+      box-shadow: var(--shadow);
+    }
+    .exp-photo-wrap img { width: 100%; height: 410px; object-fit: cover; display: block; }
+    .photo-placeholder-note {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      background: rgba(17, 24, 39, 0.78);
+      color: #fde047;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(234, 179, 8, 0.5);
+    }
+    .photo-caption-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10, 36, 19, 0.84) 0%, transparent 58%);
+      display: flex;
+      align-items: flex-end;
+      padding: 28px;
+    }
+    .photo-caption-overlay span { color: #ffffff; font-size: 20px; font-weight: 700; font-style: italic; font-family: "Fraunces", Georgia, serif; }
+
+    /* NIVELES EDUCATIVOS */
+    .levels-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .level-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .level-media {
+      width: 100%;
+      height: 200px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, var(--green-soft) 0%, rgba(234, 179, 8, 0.16) 100%);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .level-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .level-item h3 { font-size: 20px; font-weight: 700; color: var(--green-dark); margin-bottom: 8px; text-align: center; }
+    .level-item p { font-size: 14px; color: var(--text-secondary); text-align: center; }
+
+    /* CIERRE Y FOOTER */
+    .cta-band { background: var(--bg); border-top: 1px solid var(--border); padding: 64px 28px; text-align: center; }
+    .cta-band h2 { font-size: 32px; font-weight: 700; color: var(--green-dark); margin-bottom: 10px; }
+    .cta-band p { font-size: 15px; color: var(--text-secondary); margin-bottom: 22px; }
+
+    footer { background: #11381f; color: #e5e7eb; padding: 48px 28px 28px; border-top: 3px solid var(--yellow); }
+    .footer-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 32px; margin-bottom: 32px; }
+    .footer-brand { display: flex; align-items: center; gap: 12px; }
+    .footer-brand img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+    .footer-links { display: flex; gap: 22px; flex-wrap: wrap; font-size: 13.5px; }
+    .footer-links a:hover { color: #fde047; }
+    .footer-copy { max-width: 1200px; margin: 0 auto; border-top: 1px solid rgba(255,255,255,0.14); padding-top: 18px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 12px; color: rgba(255,255,255,0.7); }
+
+    @media (max-width: 900px) {
+      .hero h1 { font-size: 34px; }
+      .exp-grid, .levels-grid { grid-template-columns: 1fr; }
+      .nav-menu { display: none; }
+      .menu-toggle { display: flex; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <img src="escudo.png" alt="Escudo U.E. Colegio Orinoco" class="seal-ring">
+        <div class="brand-text">
+          <strong>U.E. Colegio Orinoco</strong>
+          <span>Unare 2 · Puerto Ordaz</span>
+        </div>
+      </a>
+
+      <nav class="nav-menu">
+        <a href="index.html" class="active">Inicio</a>
+        <a href="comunidad.html">Comunidad</a>
+        <a href="admisiones.html">Admisiones</a>
+        <a href="periodico.html">Periódico</a>
+        <a href="radio.html" class="nav-radio">Radio FM</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="themeToggle" class="theme-btn" aria-label="Cambiar tema"></button>
+        <button id="menuToggle" class="menu-toggle" aria-label="Abrir menú">
+          <svg viewBox="0 0 24 24"><path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer">
+      <a href="index.html" class="active">Inicio</a>
+      <a href="comunidad.html">Comunidad</a>
+      <a href="admisiones.html">Admisiones y Pagos</a>
+      <a href="periodico.html">Periódico</a>
+      <a href="radio.html">COCOTEO FM en Vivo</a>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <span class="hero-kicker">Ciudad Guayana · Estado Bolívar</span>
+        <h1>U.E. Colegio Orinoco</h1>
+        <div class="hero-motto">Más que un colegio, somos una familia</div>
+        <div class="hero-btns">
+          <a href="#experiencia" class="btn btn-green">Conoce el colegio</a>
+          <a href="admisiones.html" class="btn btn-outline-gold">Inscripciones 2026</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="radio-strip">
+    <div class="radio-strip-inner">
+      <div class="radio-strip-left">
+        <button id="mainPlayBtn" class="play-circle" aria-label="Reproducir o Pausar Radio">
+          <svg id="playIcon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          <svg id="pauseIcon" style="display:none;" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+        </button>
+        <div class="radio-strip-info">
+          <strong>COCOTEO FM en vivo</strong> · Señal Estudiantil
+          <span id="statusBadge" class="status-tag">En espera</span>
+        </div>
+      </div>
+
+      <div class="radio-strip-right">
+        <div class="vol-control">
+          <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+          <input type="range" id="volumeSlider" min="0" max="1" step="0.02" value="0.85">
+        </div>
+        <a href="radio.html" class="radio-full-link">Grabaciones y reproductor →</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="experiencia">
+    <div class="container">
+      <div class="exp-grid">
+        <div class="exp-copy">
+          <div class="seal-line"></div>
+          <h2 class="editorial-title">La Experiencia Orinoco</h2>
+          <p>En la Unidad Educativa Colegio Orinoco acompañamos el crecimiento de cada alumno con cercanía, orden y trato familiar. Combinamos el trabajo de aula con actividades que fortalecen la convivencia y la participación.</p>
+          <p>En nuestra sede de Unare 2, Puerto Ordaz, los estudiantes participan en los Juegos Intercursos, la Feria de Ciencias, el periódico escolar y nuestra emisora estudiantil <strong>COCOTEO FM</strong>.</p>
+
+          <div class="mvv-inline">
+            <div class="mvv-line"><strong>Misión:</strong> Formar estudiantes responsables, críticos y solidarios mediante una educación cercana y fundamentada en valores.</div>
+            <div class="mvv-line"><strong>Visión:</strong> Consolidarnos en Ciudad Guayana como una institución reconocida por su calidez humana, compromiso y calidad educativa.</div>
+            <div class="mvv-line"><strong>Valores:</strong> Respeto, Honestidad, Responsabilidad, Solidaridad, Sentido de Pertenencia y Amor por el Aprendizaje.</div>
+          </div>
+        </div>
+
+        <div class="exp-photo-wrap">
+          <img src="cancha.jpg" alt="Cancha o patio del U.E. Colegio Orinoco" onerror="this.style.display='none'">
+          <span class="photo-placeholder-note">Espacio listo para: cancha.jpg o fachada.jpg</span>
+          <div class="photo-caption-overlay">
+            <span>Más que un colegio, somos una familia</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="niveles" class="alt">
+    <div class="container">
+      <div class="seal-line"></div>
+      <h2 class="editorial-title">Niveles Educativos</h2>
+      <div class="levels-grid">
+        <div class="level-item">
+          <div class="level-media">
+            <img src="salon-inicial.jpg" alt="Educación Inicial" onerror="this.style.display='none'">
+          </div>
+          <h3>Inicial</h3>
+          <p>Maternal y Preescolar (1.º a 3.er nivel). Estimulación temprana, juego guiado y desarrollo socioemocional.</p>
+        </div>
+
+        <div class="level-item">
+          <div class="level-media">
+            <img src="salon-primaria.jpg" alt="Educación Primaria" onerror="this.style.display='none'">
+          </div>
+          <h3>Primaria</h3>
+          <p>1.º a 6.º Grado. Comprensión lectora, matemática, ciencias, convivencia y actividades deportivas.</p>
+        </div>
+
+        <div class="level-item">
+          <div class="level-media">
+            <img src="salon-media.jpg" alt="Media General" onerror="this.style.display='none'">
+          </div>
+          <h3>Media General</h3>
+          <p>1.º a 5.º Año. Formación científica, humanística y orientación para el ingreso universitario.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-band">
+    <h2>Contáctanos Hoy</h2>
+    <p>Unare 2, Sector 1, detrás del Club Sutralum y de la Iglesia Nuestra Sagrada Familia, Puerto Ordaz, Estado Bolívar.</p>
+    <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+      <a href="admisiones.html" class="btn btn-green">Inscripciones y Pagos</a>
+      <a href="comunidad.html" class="btn btn-outline-gold" style="background:transparent; color:var(--green-dark); border-color:var(--green);">Nuestra Comunidad</a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="escudo.png" alt="Escudo U.E. Colegio Orinoco" class="seal-ring">
+        <div>
+          <strong style="color:#ffffff; display:block;">U.E. Colegio Orinoco</strong>
+          <span style="font-size:12px; color:#fde047;">Más que un colegio, somos una familia</span>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="index.html">Inicio</a>
+        <a href="comunidad.html">Comunidad</a>
+        <a href="admisiones.html">Admisiones</a>
+        <a href="periodico.html">Periódico</a>
+        <a href="radio.html">COCOTEO FM</a>
+        <a href="https://www.uecolegioorinoco.com.ve" target="_blank">Web Oficial</a>
+        <a href="https://instagram.com/uecolegioorinocove" target="_blank">Instagram</a>
+      </div>
+    </div>
+
+    <div class="footer-copy">
+      <span>© 2026 U.E. Colegio Orinoco · Puerto Ordaz, Venezuela.</span>
+      <span>Dirección de Identidad Visual y Medios Digitales</span>
+    </div>
+  </footer>
+
+  <script>
+    const themeToggle = document.getElementById("themeToggle");
+    const sunSVG = '<svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 100 10 5 5 0 000-10zm0-5a1 1 0 011 1v2a1 1 0 11-2 0V3a1 1 0 011-1zm0 16a1 1 0 011 1v2a1 1 0 11-2 0v-2a1 1 0 011-1zm9-7a1 1 0 010 2h-2a1 1 0 110-2h2zM5 11a1 1 0 010 2H3a1 1 0 110-2h2zm13.36-5.36a1 1 0 010 1.41l-1.41 1.41a1 1 0 11-1.41-1.41l1.41-1.41a1 1 0 011.41 0zM8.46 15.54a1 1 0 010 1.41l-1.41 1.41a1 1 0 11-1.41-1.41l1.41-1.41a1 1 0 011.41 0zm9.9 2.82a1 1 0 01-1.41 0l-1.41-1.41a1 1 0 111.41-1.41l1.41 1.41a1 1 0 010 1.41zM8.46 8.46a1 1 0 01-1.41 0L5.64 7.05a1 1 0 111.41-1.41l1.41 1.41a1 1 0 010 1.41z"/></svg>';
+    const moonSVG = '<svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>';
+
+    function syncThemeIcon() {
+      themeToggle.innerHTML = document.documentElement.classList.contains("dark") ? sunSVG : moonSVG;
+    }
+    syncThemeIcon();
+    themeToggle.addEventListener("click", () => {
+      document.documentElement.classList.toggle("dark");
+      localStorage.setItem("orinoco-theme", document.documentElement.classList.contains("dark") ? "dark" : "light");
+      syncThemeIcon();
+    });
+
+    document.getElementById("menuToggle").addEventListener("click", () => {
+      document.getElementById("mobileDrawer").classList.toggle("open");
+    });
+
+    const LIVE_STREAM_URL = "https://stream.laut.fm/reggaeton";
+    const audio = new Audio();
+    const mainPlayBtn = document.getElementById("mainPlayBtn");
+    const playIcon = document.getElementById("playIcon");
+    const pauseIcon = document.getElementById("pauseIcon");
+    const statusBadge = document.getElementById("statusBadge");
+    const volumeSlider = document.getElementById("volumeSlider");
+    let isPlaying = false;
+
+    function updateRadioUI(playing, label) {
+      isPlaying = playing;
+      playIcon.style.display = playing ? "none" : "block";
+      pauseIcon.style.display = playing ? "block" : "none";
+      statusBadge.textContent = label;
+      statusBadge.classList.toggle("live", playing);
+    }
+
+    mainPlayBtn.addEventListener("click", () => {
+      if (!isPlaying) {
+        statusBadge.textContent = "Conectando";
+        audio.src = LIVE_STREAM_URL;
+        audio.volume = volumeSlider.value;
+        audio.play()
+          .then(() => updateRadioUI(true, "En vivo"))
+          .catch(() => updateRadioUI(false, "Sin señal"));
+      } else {
+        audio.pause();
+        audio.src = "";
+        updateRadioUI(false, "Pausado");
+      }
+    });
+
+    volumeSlider.addEventListener("input", e => audio.volume = e.target.value);
+  </script>
+</body>
+</html>

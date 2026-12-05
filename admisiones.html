@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admisiones y Pagos · U.E. Colegio Orinoco</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    if (localStorage.getItem("orinoco-theme") === "dark") {
+      document.documentElement.classList.add("dark");
+    }
+  </script>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-alt: #f4f7f5;
+      --surface: #ffffff;
+      --nav-bg: rgba(255, 255, 255, 0.95);
+      --green: #15803d;
+      --green-dark: #14532d;
+      --green-soft: #dcfce7;
+      --yellow: #eab308;
+      --yellow-dark: #ca8a04;
+      --text-primary: #111827;
+      --text-secondary: #4b5563;
+      --border: rgba(20, 83, 45, 0.14);
+      --shadow: 0 16px 36px rgba(20, 83, 45, 0.07);
+    }
+
+    html.dark {
+      --bg: #090d0b;
+      --bg-alt: #0f1612;
+      --surface: #141d18;
+      --nav-bg: rgba(17, 24, 20, 0.95);
+      --green: #16a34a;
+      --green-dark: #4ade80;
+      --green-soft: rgba(22, 163, 74, 0.16);
+      --yellow: #eab308;
+      --yellow-dark: #facc15;
+      --text-primary: #f9fafb;
+      --text-secondary: #9ca3af;
+      --border: rgba(255, 255, 255, 0.1);
+      --shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+    body {
+      background: var(--bg);
+      color: var(--text-primary);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+      transition: background 0.25s, color 0.25s;
+    }
+    h1, h2, h3 { font-family: "Fraunces", Georgia, serif; }
+    a { text-decoration: none; color: inherit; }
+
+    .seal-ring {
+      border: 3px solid var(--green);
+      box-shadow: 0 0 0 3px var(--yellow);
+    }
+    .seal-line {
+      width: 64px;
+      height: 4px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--green) 0%, var(--green) 62%, var(--yellow) 62%, var(--yellow) 100%);
+      margin-bottom: 12px;
+    }
+
+    /* HEADER */
+    header { position: sticky; top: 0; z-index: 100; background: var(--nav-bg); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); }
+    .nav-container { max-width: 1200px; margin: 0 auto; padding: 14px 28px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; }
+    .brand-text strong { display: block; font-size: 16px; font-weight: 800; color: var(--green-dark); }
+    .brand-text span { font-size: 11px; font-weight: 600; color: var(--text-secondary); }
+
+    .nav-menu { display: flex; align-items: center; gap: 22px; }
+    .nav-menu a { font-size: 14px; font-weight: 600; color: var(--text-secondary); padding: 6px 0; border-bottom: 2px solid transparent; transition: 0.2s; }
+    .nav-menu a:hover, .nav-menu a.active { color: var(--green-dark); border-bottom-color: var(--green); }
+    .nav-menu a.nav-radio { background: var(--green-soft); color: var(--green-dark); padding: 6px 14px; border-radius: 999px; font-weight: 700; border-bottom: none; }
+
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .theme-btn, .menu-toggle { background: transparent; border: 1px solid var(--border); color: var(--text-primary); width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.2s; }
+    .theme-btn:hover, .menu-toggle:hover { border-color: var(--green); }
+    .theme-btn svg, .menu-toggle svg { width: 16px; height: 16px; fill: currentColor; }
+    .menu-toggle { display: none; }
+
+    .mobile-drawer { display: none; flex-direction: column; gap: 10px; padding: 16px 28px 20px; border-top: 1px solid var(--border); background: var(--nav-bg); }
+    .mobile-drawer.open { display: flex; }
+    .mobile-drawer a { font-size: 15px; font-weight: 600; color: var(--text-secondary); padding: 6px 0; }
+    .mobile-drawer a.active { color: var(--green-dark); }
+
+    /* CABECERA ASIMÉTRICA */
+    .adm-header-band {
+      background: var(--bg-alt);
+      border-bottom: 1px solid var(--border);
+      padding: 52px 28px;
+    }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .adm-hero-grid { display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 36px; align-items: center; }
+    .adm-kicker { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--yellow-dark); margin-bottom: 8px; display: block; }
+    .adm-header-band h1 { font-size: 38px; font-weight: 800; color: var(--green-dark); line-height: 1.12; margin-bottom: 12px; }
+    .adm-header-band p { font-size: 15.5px; color: var(--text-secondary); }
+    .schedule-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--green);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .schedule-box strong { display: block; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--green-dark); margin-bottom: 6px; }
+    .schedule-box span { display: block; font-size: 14px; color: var(--text-secondary); }
+
+    /* CONTENIDO PRINCIPAL */
+    section { padding: 72px 28px; }
+    .split-editorial { display: grid; grid-template-columns: 1fr 1fr; gap: 52px; align-items: start; }
+    .editorial-title { font-size: 28px; font-weight: 700; color: var(--text-primary); margin-bottom: 10px; }
+    .editorial-sub { font-size: 14.5px; color: var(--text-secondary); margin-bottom: 22px; }
+
+    .req-list { list-style: none; display: flex; flex-direction: column; gap: 12px; border-top: 1px solid var(--border); padding-top: 18px; }
+    .req-list li { font-size: 14.5px; color: var(--text-secondary); padding-left: 20px; position: relative; }
+    .req-list li::before { content: ""; position: absolute; left: 0; top: 9px; width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+
+    details.clean-acc { border-bottom: 1px solid var(--border); padding: 16px 0; }
+    details.clean-acc:first-of-type { border-top: 1px solid var(--border); }
+    details.clean-acc summary { font-size: 16px; font-weight: 700; color: var(--green-dark); cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    details.clean-acc summary::after { content: "+"; font-size: 20px; color: var(--yellow-dark); font-weight: 700; }
+    details.clean-acc[open] summary::after { content: "−"; }
+    .acc-body { padding-top: 10px; font-size: 14px; color: var(--text-secondary); }
+    .acc-body p { margin-bottom: 4px; }
+
+    /* FORMULARIO CONFIRMAR PAGO */
+    .confirm-section { background: var(--bg-alt); border-top: 1px solid var(--border); padding: 72px 28px; }
+    .confirm-card {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 20px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 13px; font-weight: 700; color: var(--text-primary); }
+    .field input, .field select {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .field input:focus, .field select:focus { border-color: var(--green); }
+
+    .confirm-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; align-items: center; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 24px; border-radius: 999px; font-size: 14px; font-weight: 700; cursor: pointer; transition: 0.2s; border: none; }
+    .btn-green { background: var(--green); color: #ffffff; }
+    .btn-green:hover { background: #14532d; }
+    .btn-ghost { background: transparent; color: var(--green-dark); border: 1.5px solid var(--green); }
+    .btn-ghost:hover { background: var(--green-soft); }
+    .form-feedback { font-size: 13px; font-weight: 600; color: var(--green-dark); margin-top: 12px; min-height: 20px; }
+
+    /* FOOTER */
+    footer { background: #11381f; color: #e5e7eb; padding: 48px 28px 28px; border-top: 3px solid var(--yellow); }
+    .footer-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 32px; margin-bottom: 32px; }
+    .footer-brand { display: flex; align-items: center; gap: 12px; }
+    .footer-brand img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+    .footer-links { display: flex; gap: 22px; flex-wrap: wrap; font-size: 13.5px; }
+    .footer-links a:hover { color: #fde047; }
+    .footer-copy { max-width: 1200px; margin: 0 auto; border-top: 1px solid rgba(255,255,255,0.14); padding-top: 18px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 12px; color: rgba(255,255,255,0.7); }
+
+    @media (max-width: 900px) {
+      .adm-hero-grid, .split-editorial, .form-grid { grid-template-columns: 1fr; }
+      .nav-menu { display: none; }
+      .menu-toggle { display: flex; }
+      .confirm-card { padding: 22px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <img src="escudo.png" alt="Escudo U.E. Colegio Orinoco" class="seal-ring">
+        <div class="brand-text">
+          <strong>U.E. Colegio Orinoco</strong>
+          <span>Unare 2 · Puerto Ordaz</span>
+        </div>
+      </a>
+
+      <nav class="nav-menu">
+        <a href="index.html">Inicio</a>
+        <a href="comunidad.html">Comunidad</a>
+        <a href="admisiones.html" class="active">Admisiones</a>
+        <a href="periodico.html">Periódico</a>
+        <a href="radio.html" class="nav-radio">Radio FM</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="themeToggle" class="theme-btn" aria-label="Cambiar tema"></button>
+        <button id="menuToggle" class="menu-toggle" aria-label="Abrir menú">
+          <svg viewBox="0 0 24 24"><path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer">
+      <a href="index.html">Inicio</a>
+      <a href="comunidad.html">Comunidad</a>
+      <a href="admisiones.html" class="active">Admisiones y Pagos</a>
+      <a href="periodico.html">Periódico</a>
+      <a href="radio.html">COCOTEO FM en Vivo</a>
+    </div>
+  </header>
+
+  <div class="adm-header-band">
+    <div class="container adm-hero-grid">
+      <div>
+        <div class="seal-line"></div>
+        <span class="adm-kicker">Control de Estudios y Administración</span>
+        <h1>Admisiones y Métodos de Pago</h1>
+        <p>Requisitos para formalizar inscripciones y canales administrativos autorizados en el U.E. Colegio Orinoco.</p>
+      </div>
+      <div class="schedule-box">
+        <strong>Horario de Atención</strong>
+        <span>Lunes a viernes: 7:30 a. m. – 12:30 p. m.</span>
+        <span>Unare 2, Sector 1, Puerto Ordaz</span>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="container">
+      <div class="split-editorial">
+        <div>
+          <h2 class="editorial-title">Requisitos de Inscripción</h2>
+          <p class="editorial-sub">Consignar los recaudos en carpeta marrón tamaño oficio ante Control de Estudios.</p>
+          <ul class="req-list">
+            <li>Partida de nacimiento original y copia legible del estudiante.</li>
+            <li>Copia de la cédula de identidad del estudiante (a partir de los 9 años) y del representante legal.</li>
+            <li>Boletín informativo o certificación de calificaciones del período anterior.</li>
+            <li>Certificado médico vigente y dos (2) fotos tipo carnet.</li>
+            <li>Solvencia administrativa emitida por la institución de procedencia.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="editorial-title">Métodos de Pago</h2>
+          <p class="editorial-sub">Consulte los datos disponibles antes de reportar su comprobante.</p>
+
+          <details class="clean-acc" open>
+            <summary>Pago Móvil Interbancario</summary>
+            <div class="acc-body">
+              <p><strong>Banco:</strong> Banco de Venezuela (0102)</p>
+              <p><strong>RIF:</strong> J-00000000-0</p>
+              <p><strong>Teléfono:</strong> 0414-0000000</p>
+            </div>
+          </details>
+
+          <details class="clean-acc">
+            <summary>Transferencia Bancaria</summary>
+            <div class="acc-body">
+              <p><strong>Banco:</strong> Banco de Venezuela</p>
+              <p><strong>Cuenta Corriente:</strong> 0102-0000-00-0000000000</p>
+              <p><strong>Titular:</strong> U.E. Colegio Orinoco</p>
+            </div>
+          </details>
+
+          <details class="clean-acc">
+            <summary>Taquilla Administrativa</summary>
+            <div class="acc-body">
+              <p>Atención directa en la caja del plantel con punto de venta (débito y crédito) y recepción de divisas en efectivo.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="confirm-section">
+    <div class="confirm-card">
+      <div class="seal-line"></div>
+      <h2 class="editorial-title">Confirmar Pago</h2>
+      <p class="editorial-sub">Complete los datos de la operación para generar su reporte de confirmación.</p>
+
+      <form id="paymentConfirmForm">
+        <div class="form-grid">
+          <div class="field">
+            <label for="studentName">Nombre y apellido del estudiante</label>
+            <input type="text" id="studentName" required placeholder="Ej. Sofía Pérez">
+          </div>
+          <div class="field">
+            <label for="studentGrade">Grado o año</label>
+            <input type="text" id="studentGrade" required placeholder="Ej. 4.º Grado / 2.º Año">
+          </div>
+          <div class="field">
+            <label for="payMethod">Método de pago</label>
+            <select id="payMethod">
+              <option value="Pago Móvil">Pago Móvil</option>
+              <option value="Transferencia Bancaria">Transferencia Bancaria</option>
+              <option value="Taquilla / Efectivo / Punto">Taquilla / Efectivo / Punto</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="payRef">Número de referencia o monto</label>
+            <input type="text" id="payRef" required placeholder="Ej. Ref. 849201">
+          </div>
+        </div>
+
+        <div class="confirm-actions">
+          <button type="submit" class="btn btn-green">Confirmar pago</button>
+          <button type="button" id="copyReportBtn" class="btn btn-ghost">Copiar resumen</button>
+        </div>
+        <div id="formFeedback" class="form-feedback" role="status"></div>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="escudo.png" alt="Escudo U.E. Colegio Orinoco" class="seal-ring">
+        <div>
+          <strong style="color:#ffffff; display:block;">U.E. Colegio Orinoco</strong>
+          <span style="font-size:12px; color:#fde047;">Más que un colegio, somos una familia</span>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="index.html">Inicio</a>
+        <a href="comunidad.html">Comunidad</a>
+        <a href="admisiones.html">Admisiones</a>
+        <a href="periodico.html">Periódico</a>
+        <a href="radio.html">COCOTEO FM</a>
+        <a href="https://www.uecolegioorinoco.com.ve" target="_blank">Web Oficial</a>
+        <a href="https://instagram.com/uecolegioorinocove" target="_blank">Instagram</a>
+      </div>
+    </div>
+
+    <div class="footer-copy">
+      <span>© 2026 U.E. Colegio Orinoco · Puerto Ordaz, Venezuela.</span>
+      <span>Dirección de Identidad Visual y Medios Digitales</span>
+    </div>
+  </footer>
+
+  <script>
+    const themeToggle = document.getElementById("themeToggle");
+    const sunSVG = '<svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 100 10 5 5 0 000-10zm0-5a1 1 0 011 1v2a1 1 0 11-2 0V3a1 1 0 011-1zm0 16a1 1 0 011 1v2a1 1 0 11-2 0v-2a1 1 0 011-1zm9-7a1 1 0 010 2h-2a1 1 0 110-2h2zM5 11a1 1 0 010 2H3a1 1 0 110-2h2zm13.36-5.36a1 1 0 010 1.41l-1.41 1.41a1 1 0 11-1.41-1.41l1.41-1.41a1 1 0 011.41 0zM8.46 15.54a1 1 0 010 1.41l-1.41 1.41a1 1 0 11-1.41-1.41l1.41-1.41a1 1 0 011.41 0zm9.9 2.82a1 1 0 01-1.41 0l-1.41-1.41a1 1 0 111.41-1.41l1.41 1.41a1 1 0 010 1.41zM8.46 8.46a1 1 0 01-1.41 0L5.64 7.05a1 1 0 111.41-1.41l1.41 1.41a1 1 0 010 1.41z"/></svg>';
+    const moonSVG = '<svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>';
+
+    function syncThemeIcon() {
+      themeToggle.innerHTML = document.documentElement.classList.contains("dark") ? sunSVG : moonSVG;
+    }
+    syncThemeIcon();
+    themeToggle.addEventListener("click", () => {
+      document.documentElement.classList.toggle("dark");
+      localStorage.setItem("orinoco-theme", document.documentElement.classList.contains("dark") ? "dark" : "light");
+      syncThemeIcon();
+    });
+
+    document.getElementById("menuToggle").addEventListener("click", () => {
+      document.getElementById("mobileDrawer").classList.toggle("open");
+    });
+
+    // REPORTE DE CONFIRMACIÓN DE PAGO
+    const WHATSAPP_ADMIN = ""; // Coloca aquí el número con código de país si deseas envío directo a WhatsApp, ej. "584140000000"
+    const form = document.getElementById("paymentConfirmForm");
+    const feedback = document.getElementById("formFeedback");
+    const copyBtn = document.getElementById("copyReportBtn");
+
+    function buildSummaryText() {
+      const name = document.getElementById("studentName").value.trim() || "—";
+      const grade = document.getElementById("studentGrade").value.trim() || "—";
+      const method = document.getElementById("payMethod").value;
+      const ref = document.getElementById("payRef").value.trim() || "—";
+      return `Confirmación de pago - U.E. Colegio Orinoco\nEstudiante: ${name}\nGrado/Año: ${grade}\nMétodo: ${method}\nReferencia/Monto: ${ref}`;
+    }
+
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      const text = buildSummaryText();
+      if (WHATSAPP_ADMIN) {
+        const url = `https://wa.me/${WHATSAPP_ADMIN}?text=${encodeURIComponent(text)}`;
+        window.open(url, "_blank", "noopener");
+        feedback.textContent = "Abriendo WhatsApp con el reporte de pago listo para enviar.";
+      } else {
+        navigator.clipboard?.writeText(text).catch(() => {});
+        feedback.textContent = "Reporte registrado y copiado al portapapeles. Preséntelo en administración.";
+      }
+    });
+
+    copyBtn.addEventListener("click", () => {
+      const text = buildSummaryText();
+      navigator.clipboard?.writeText(text)
+        .then(() => { feedback.textContent = "Resumen de pago copiado."; })
+        .catch(() => { feedback.textContent = text; });
+    });
+  </script>
+</body>
+</html>

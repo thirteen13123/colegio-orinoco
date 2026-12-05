@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comunidad Educativa · U.E. Colegio Orinoco</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    if (localStorage.getItem("orinoco-theme") === "dark") {
+      document.documentElement.classList.add("dark");
+    }
+  </script>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-alt: #f4f7f5;
+      --surface: #ffffff;
+      --nav-bg: rgba(255, 255, 255, 0.95);
+      --green: #15803d;
+      --green-dark: #14532d;
+      --green-soft: #dcfce7;
+      --yellow: #eab308;
+      --yellow-dark: #ca8a04;
+      --text-primary: #111827;
+      --text-secondary: #4b5563;
+      --border: rgba(20, 83, 45, 0.14);
+      --shadow: 0 16px 36px rgba(20, 83, 45, 0.08);
+    }
+
+    html.dark {
+      --bg: #090d0b;
+      --bg-alt: #0f1612;
+      --surface: #141d18;
+      --nav-bg: rgba(17, 24, 20, 0.95);
+      --green: #16a34a;
+      --green-dark: #4ade80;
+      --green-soft: rgba(22, 163, 74, 0.16);
+      --yellow: #eab308;
+      --yellow-dark: #facc15;
+      --text-primary: #f9fafb;
+      --text-secondary: #9ca3af;
+      --border: rgba(255, 255, 255, 0.1);
+      --shadow: 0 20px 44px rgba(0, 0, 0, 0.6);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+    body {
+      background: var(--bg);
+      color: var(--text-primary);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+      transition: background 0.25s, color 0.25s;
+    }
+    h1, h2, h3 { font-family: "Fraunces", Georgia, serif; }
+    a { text-decoration: none; color: inherit; }
+
+    .seal-ring {
+      border: 3px solid var(--green);
+      box-shadow: 0 0 0 3px var(--yellow);
+    }
+    .seal-line {
+      width: 64px;
+      height: 4px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--green) 0%, var(--green) 62%, var(--yellow) 62%, var(--yellow) 100%);
+      margin-bottom: 12px;
+    }
+
+    /* HEADER */
+    header { position: sticky; top: 0; z-index: 100; background: var(--nav-bg); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); }
+    .nav-container { max-width: 1200px; margin: 0 auto; padding: 14px 28px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; }
+    .brand-text strong { display: block; font-size: 16px; font-weight: 800; color: var(--green-dark); }
+    .brand-text span { font-size: 11px; font-weight: 600; color: var(--text-secondary); }
+
+    .nav-menu { display: flex; align-items: center; gap: 22px; }
+    .nav-menu a { font-size: 14px; font-weight: 600; color: var(--text-secondary); padding: 6px 0; border-bottom: 2px solid transparent; transition: 0.2s; }
+    .nav-menu a:hover, .nav-menu a.active { color: var(--green-dark); border-bottom-color: var(--green); }
+    .nav-menu a.nav-radio { background: var(--green-soft); color: var(--green-dark); padding: 6px 14px; border-radius: 999px; font-weight: 700; border-bottom: none; }
+
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .theme-btn, .menu-toggle { background: transparent; border: 1px solid var(--border); color: var(--text-primary); width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.2s; }
+    .theme-btn:hover, .menu-toggle:hover { border-color: var(--green); }
+    .theme-btn svg, .menu-toggle svg { width: 16px; height: 16px; fill: currentColor; }
+    .menu-toggle { display: none; }
+
+    .mobile-drawer { display: none; flex-direction: column; gap: 10px; padding: 16px 28px 20px; border-top: 1px solid var(--border); background: var(--nav-bg); }
+    .mobile-drawer.open { display: flex; }
+    .mobile-drawer a { font-size: 15px; font-weight: 600; color: var(--text-secondary); padding: 6px 0; }
+    .mobile-drawer a.active { color: var(--green-dark); }
+
+    /* INTRO EDITORIAL */
+    .com-intro { padding: 56px 28px 24px; max-width: 1200px; margin: 0 auto; }
+    .com-kicker { display: inline-block; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--yellow-dark); margin-bottom: 8px; }
+    .com-intro h1 { font-size: 40px; font-weight: 800; color: var(--green-dark); line-height: 1.1; margin-bottom: 12px; }
+    .com-intro p { font-size: 16px; color: var(--text-secondary); max-width: 680px; }
+
+    section { padding: 48px 28px 76px; }
+    section.alt { background: var(--bg-alt); border-top: 1px solid var(--border); }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .editorial-title { font-size: 30px; font-weight: 700; color: var(--text-primary); margin-bottom: 10px; }
+    .editorial-sub { font-size: 15px; color: var(--text-secondary); max-width: 660px; margin-bottom: 38px; }
+
+    /* CUADRÍCULA DE INTEGRANTES Y VOCES */
+    .people-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+    .person-bubble {
+      background: var(--surface);
+      text-align: center;
+      cursor: pointer;
+      padding: 28px 20px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.25s, box-shadow 0.25s;
+    }
+    .person-bubble:hover { transform: translateY(-6px) scale(1.02); border-color: var(--green); box-shadow: var(--shadow); }
+    .person-avatar-wrap { position: relative; width: 124px; height: 124px; margin: 0 auto 16px; }
+    .person-avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #ffffff;
+      border: 3px solid var(--green);
+      box-shadow: 0 0 0 3px var(--yellow);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .person-badge-initials {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #14532d 0%, #15803d 100%);
+      color: #fde047;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 32px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 3px solid var(--green);
+      box-shadow: 0 0 0 3px var(--yellow);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .person-bubble:hover .person-avatar-wrap img,
+    .person-bubble:hover .person-badge-initials { transform: scale(1.06); }
+    .person-bubble h3 { font-size: 17px; font-weight: 700; color: var(--green-dark); margin-bottom: 4px; line-height: 1.25; }
+    .person-bubble span { display: block; font-size: 12.5px; font-weight: 600; color: var(--yellow-dark); margin-bottom: 12px; }
+    .tap-hint { display: inline-block; font-size: 11px; font-weight: 700; color: var(--text-secondary); background: var(--green-soft); padding: 4px 12px; border-radius: 999px; transition: 0.2s; }
+    .person-bubble:hover .tap-hint { background: var(--green); color: #ffffff; }
+
+    /* MODAL BURBUJA */
+    .modal-backdrop { position: fixed; inset: 0; z-index: 999; background: rgba(6, 20, 11, 0.72); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 24px; opacity: 0; pointer-events: none; transition: opacity 0.25s ease; }
+    .modal-backdrop.open { opacity: 1; pointer-events: auto; }
+    .modal-bubble { background: var(--surface); border: 1px solid var(--border); border-radius: 26px; max-width: 460px; width: 100%; padding: 34px 28px 28px; text-align: center; position: relative; box-shadow: 0 28px 60px rgba(0, 0, 0, 0.45); transform: scale(0.74) translateY(20px); opacity: 0; transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease; }
+    .modal-backdrop.open .modal-bubble { transform: scale(1) translateY(0); opacity: 1; }
+    .modal-close { position: absolute; top: 16px; right: 16px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border); background: var(--bg-alt); color: var(--text-primary); font-size: 18px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.2s; }
+    .modal-close:hover { background: var(--green); color: #ffffff; border-color: var(--green); }
+    .modal-photo { width: 140px; height: 140px; border-radius: 50%; object-fit: cover; background: #ffffff; border: 3px solid var(--green); box-shadow: 0 0 0 3px var(--yellow); margin: 0 auto 16px; }
+    .modal-initials { width: 140px; height: 140px; border-radius: 50%; background: linear-gradient(145deg, #14532d 0%, #15803d 100%); color: #fde047; font-family: "Fraunces", Georgia, serif; font-size: 40px; font-weight: 800; display: flex; align-items: center; justify-content: center; border: 3px solid var(--green); box-shadow: 0 0 0 3px var(--yellow); margin: 0 auto 16px; }
+    .modal-role { display: inline-block; background: var(--green-soft); color: var(--green-dark); font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; padding: 4px 12px; border-radius: 999px; margin-bottom: 10px; }
+    .modal-name { font-size: 22px; font-weight: 800; color: var(--text-primary); margin-bottom: 12px; }
+    .modal-bio { font-size: 14.5px; font-style: italic; color: var(--text-secondary); line-height: 1.6; }
+
+    /* EQUIPO DOCENTE IG */
+    .ig-center { max-width: 480px; margin: 0 auto; }
+    .ig-center iframe, .ig-center blockquote { width: 100% !important; max-width: 100% !important; min-width: 100% !important; margin: 0 !important; }
+
+    /* FOOTER */
+    footer { background: #11381f; color: #e5e7eb; padding: 48px 28px 28px; border-top: 3px solid var(--yellow); }
+    .footer-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 32px; margin-bottom: 32px; }
+    .footer-brand { display: flex; align-items: center; gap: 12px; }
+    .footer-brand img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+    .footer-links { display: flex; gap: 22px; flex-wrap: wrap; font-size: 13.5px; }
+    .footer-links a:hover { color: #fde047; }
+    .footer-copy { max-width: 1200px; margin: 0 auto; border-top: 1px solid rgba(255,255,255,0.14); padding-top: 18px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 12px; color: rgba(255,255,255,0.7); }
+
+    @media (max-width: 960px) {
+      .people-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-menu { display: none; }
+      .menu-toggle { display: flex; }
+      .com-intro h1 { font-size: 32px; }
+    }
+    @media (max-width: 560px) {
+      .people-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <img src="escudo.png" alt="Escudo U.E. Colegio Orinoco" class="seal-ring">
+        <div class="brand-text">
+          <strong>U.E. Colegio Orinoco</strong>
+          <span>Unare 2 · Puerto Ordaz</span>
+        </div>
+      </a>
+
+      <nav class="nav-menu">
+        <a href="index.html">Inicio</a>
+        <a href="comunidad.html" class="active">Comunidad</a>
+        <a href="admisiones.html">Admisiones</a>
+        <a href="periodico.html">Periódico</a>
+        <a href="radio.html" class="nav-radio">Radio FM</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="themeToggle" class="theme-btn" aria-label="Cambiar tema"></button>
+        <button id="menuToggle" class="menu-toggle" aria-label="Abrir menú">
+          <svg viewBox="0 0 24 24"><path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer">
+      <a href="index.html">Inicio</a>
+      <a href="comunidad.html" class="active">Comunidad</a>
+      <a href="admisiones.html">Admisiones y Pagos</a>
+      <a href="periodico.html">Periódico</a>
+      <a href="radio.html">COCOTEO FM en Vivo</a>
+    </div>
+  </header>
+
+  <div class="com-intro">
+    <div class="seal-line"></div>
+    <span class="com-kicker">Familia Orinoco · Puerto Ordaz</span>
+    <h1>Comunidad Educativa</h1>
+    <p>Selecciona a cada integrante o grupo para conocer su rol y experiencia dentro de nuestra institución.</p>
+  </div>
+
+  <section>
+    <div class="container">
+      <div class="people-grid">
+        <div class="person-bubble"
+             data-name="Cristiano Ronaldo"
+             data-role="Director Institucional"
+             data-img="cristiano.jpg"
+             data-bio="La excelencia, la disciplina y el trabajo en equipo son la base de todo gran logro. En el U.E. Colegio Orinoco impulsamos a cada estudiante a dar lo mejor de sí mismo dentro y fuera del aula.">
+          <div class="person-avatar-wrap">
+            <img src="cristiano.jpg" alt="Cristiano Ronaldo">
+          </div>
+          <h3>Cristiano Ronaldo</h3>
+          <span>Director Institucional</span>
+          <div class="tap-hint">Ver perfil</div>
+        </div>
+
+        <div class="person-bubble"
+             data-name="Briana Yazmin Blanca Giron"
+             data-role="Dirección de Identidad Visual y Medios Digitales"
+             data-img="briana.jpg"
+             data-bio="Proyectar la identidad de nuestra institución es mostrar el orgullo de pertenecer a esta gran familia. A través del diseño, los medios digitales y nuestra emisora estudiantil conectamos cada logro del U.E. Colegio Orinoco con toda la comunidad.">
+          <div class="person-avatar-wrap">
+            <img src="briana.jpg" alt="Briana Yazmin Blanca Giron">
+          </div>
+          <h3>Briana Yazmin Blanca Giron</h3>
+          <span>Dirección de Identidad Visual y Medios Digitales</span>
+          <div class="tap-hint">Ver perfil</div>
+        </div>
+
+        <div class="person-bubble"
+             data-name="Estudiantes de Media General"
+             data-role="Comunidad Estudiantil · 1.º a 5.º Año"
+             data-initials="MG"
+             data-bio="Estudiar aquí te hace sentir acompañado en todo momento. Los profesores siempre están atentos y actividades como los Juegos Intercursos y COCOTEO FM nos unen muchísimo.">
+          <div class="person-avatar-wrap">
+            <div class="person-badge-initials">MG</div>
+          </div>
+          <h3>Estudiantes de Media General</h3>
+          <span>1.º a 5.º Año</span>
+          <div class="tap-hint">Ver testimonio</div>
+        </div>
+
+        <div class="person-bubble"
+             data-name="Representantes de Primaria"
+             data-role="Comunidad de Padres y Representantes"
+             data-initials="RP"
+             data-bio="Lo que más valoramos como padres es el trato humano y cercano de la coordinación y los maestros. Realmente cumplen su lema de ser una familia.">
+          <div class="person-avatar-wrap">
+            <div class="person-badge-initials">RP</div>
+          </div>
+          <h3>Representantes de Primaria</h3>
+          <span>Comunidad de Padres</span>
+          <div class="tap-hint">Ver testimonio</div>
+        </div>
+
+        <div class="person-bubble"
+             data-name="Estudiantes de Primaria"
+             data-role="Educación Básica · 1.º a 6.º Grado"
+             data-initials="EP"
+             data-bio="Me encanta participar en las ferias de ciencias y en el periódico del colegio. Siempre nos motivan a crear proyectos nuevos y trabajar en equipo.">
+          <div class="person-avatar-wrap">
+            <div class="person-badge-initials">EP</div>
+          </div>
+          <h3>Estudiantes de Primaria</h3>
+          <span>1.º a 6.º Grado</span>
+          <div class="tap-hint">Ver testimonio</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="container">
+      <div class="seal-line" style="margin-left:auto; margin-right:auto;"></div>
+      <h2 class="editorial-title" style="text-align:center;">Nuestro Equipo Docente</h2>
+      <p class="editorial-sub" style="text-align:center; margin-left:auto; margin-right:auto;">Profesionales dedicados a guiar y acompañar el aprendizaje diario de nuestros alumnos.</p>
+      <div class="ig-center">
+        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DfYLh_qjjr8/" data-instgrm-version="14"></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL DE BURBUJA INTERACTIVO -->
+  <div id="personModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-bubble">
+      <button id="modalClose" class="modal-close" aria-label="Cerrar">&times;</button>
+      <img id="modalPhoto" class="modal-photo" src="" alt="" style="display:none;">
+      <div id="modalInitials" class="modal-initials" style="display:none;"></div>
+      <div id="modalRole" class="modal-role"></div>
+      <h3 id="modalName" class="modal-name"></h3>
+      <p id="modalBio" class="modal-bio"></p>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="escudo.png" alt="Escudo U.E. Colegio Orinoco" class="seal-ring">
+        <div>
+          <strong style="color:#ffffff; display:block;">U.E. Colegio Orinoco</strong>
+          <span style="font-size:12px; color:#fde047;">Más que un colegio, somos una familia</span>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="index.html">Inicio</a>
+        <a href="comunidad.html">Comunidad</a>
+        <a href="admisiones.html">Admisiones</a>
+        <a href="periodico.html">Periódico</a>
+        <a href="radio.html">COCOTEO FM</a>
+        <a href="https://www.uecolegioorinoco.com.ve" target="_blank">Web Oficial</a>
+        <a href="https://instagram.com/uecolegioorinocove" target="_blank">Instagram</a>
+      </div>
+    </div>
+
+    <div class="footer-copy">
+      <span>© 2026 U.E. Colegio Orinoco · Puerto Ordaz, Venezuela.</span>
+      <span>Dirección de Identidad Visual y Medios Digitales</span>
+    </div>
+  </footer>
+
+  <script>
+    const themeToggle = document.getElementById("themeToggle");
+    const sunSVG = '<svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 100 10 5 5 0 000-10zm0-5a1 1 0 011 1v2a1 1 0 11-2 0V3a1 1 0 011-1zm0 16a1 1 0 011 1v2a1 1 0 11-2 0v-2a1 1 0 011-1zm9-7a1 1 0 010 2h-2a1 1 0 110-2h2zM5 11a1 1 0 010 2H3a1 1 0 110-2h2zm13.36-5.36a1 1 0 010 1.41l-1.41 1.41a1 1 0 11-1.41-1.41l1.41-1.41a1 1 0 011.41 0zM8.46 15.54a1 1 0 010 1.41l-1.41 1.41a1 1 0 11-1.41-1.41l1.41-1.41a1 1 0 011.41 0zm9.9 2.82a1 1 0 01-1.41 0l-1.41-1.41a1 1 0 111.41-1.41l1.41 1.41a1 1 0 010 1.41zM8.46 8.46a1 1 0 01-1.41 0L5.64 7.05a1 1 0 111.41-1.41l1.41 1.41a1 1 0 010 1.41z"/></svg>';
+    const moonSVG = '<svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>';
+
+    function syncThemeIcon() {
+      themeToggle.innerHTML = document.documentElement.classList.contains("dark") ? sunSVG : moonSVG;
+    }
+    syncThemeIcon();
+    themeToggle.addEventListener("click", () => {
+      document.documentElement.classList.toggle("dark");
+      localStorage.setItem("orinoco-theme", document.documentElement.classList.contains("dark") ? "dark" : "light");
+      syncThemeIcon();
+    });
+
+    document.getElementById("menuToggle").addEventListener("click", () => {
+      document.getElementById("mobileDrawer").classList.toggle("open");
+    });
+
+    const modal = document.getElementById("personModal");
+    const modalPhoto = document.getElementById("modalPhoto");
+    const modalInitials = document.getElementById("modalInitials");
+    const modalRole = document.getElementById("modalRole");
+    const modalName = document.getElementById("modalName");
+    const modalBio = document.getElementById("modalBio");
+    const modalClose = document.getElementById("modalClose");
+
+    document.querySelectorAll(".person-bubble").forEach(card => {
+      card.addEventListener("click", () => {
+        if (card.dataset.img) {
+          modalPhoto.src = card.dataset.img;
+          modalPhoto.alt = card.dataset.name;
+          modalPhoto.style.display = "block";
+          modalInitials.style.display = "none";
+        } else {
+          modalInitials.textContent = card.dataset.initials || "UO";
+          modalInitials.style.display = "flex";
+          modalPhoto.style.display = "none";
+        }
+        modalRole.textContent = card.dataset.role;
+        modalName.textContent = card.dataset.name;
+        modalBio.textContent = '"' + card.dataset.bio + '"';
+        modal.classList.add("open");
+        modal.setAttribute("aria-hidden", "false");
+      });
+    });
+
+    function closeModal() {
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+    }
+
+    modalClose.addEventListener("click", closeModal);
+    modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+  </script>
+  <script async src="https://www.instagram.com/embed.js"></script>
+</body>
+</html>
